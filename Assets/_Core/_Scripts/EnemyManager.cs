@@ -7,6 +7,9 @@ using UnityEngine;
 public class EnemyManager : MonoBehaviour
 {
     [SerializeField]
+    private CollectableManager collectableManager;
+
+    [SerializeField]
     private GameObject enemyPrefab;
 
     [SerializeField]
@@ -60,8 +63,17 @@ public class EnemyManager : MonoBehaviour
             {
                 Vector3 randomPositionNormalOffset = pos + normal * normalOffset;
                 randomPositionNormalOffset.y = 0f;
-                Instantiate(enemyPrefab, randomPositionNormalOffset, Quaternion.identity);
-                return;
+                GameObject go = Instantiate(
+                    enemyPrefab,
+                    randomPositionNormalOffset,
+                    Quaternion.identity
+                );
+
+                if (go.TryGetComponent(out IEnemy enemy))
+                {
+                    enemy.Init(collectableManager);
+                    break;
+                }
             }
             else
             {

@@ -355,6 +355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _speed: 1
+  _collectDistance: 1
 --- !u!195 &8373350583799953204
 NavMeshAgent:
   m_ObjectHideFlags: 0

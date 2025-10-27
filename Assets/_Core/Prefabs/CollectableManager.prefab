@@ -46,9 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collectablePrefab: {fileID: 334986391879826245, guid: 6d416ed93419c0942a1336acad8ee806,
     type: 3}
-  spawnCount: 5
+  spawnCount: 3
   spawnHeight: 0.5
-  spawnTryCount: 100
-  spawnLabels: 4
+  spawnTryCount: 5
   spawnEdgeDistance: 1
-  normalOffset: 1
+  normalOffset: 0.25

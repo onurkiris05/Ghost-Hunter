@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Orb : MonoBehaviour, ICollectable
 {
-    public void OnCollect()
+    public Vector3 GetPosition() => transform.position;
+
+    public void Destroy()
     {
-        // Add logic for when the orb is collected, e.g., increase score, play sound, etc.
-        Debug.Log("Orb collected!");
         Destroy(gameObject);
     }
 }

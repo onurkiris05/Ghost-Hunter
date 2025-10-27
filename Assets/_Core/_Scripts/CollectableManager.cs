@@ -7,6 +7,9 @@ using UnityEngine;
 public class CollectableManager : MonoBehaviour
 {
     [SerializeField]
+    private GameManager gameManager;
+
+    [SerializeField]
     GameObject collectablePrefab;
 
     [SerializeField]
@@ -24,11 +27,24 @@ public class CollectableManager : MonoBehaviour
     [SerializeField]
     private float normalOffset = 1f;
 
-    private List<GameObject> _collectables = new();
+    public List<ICollectable> Collectables => _collectables;
+    public event Action<ICollectable> OnCollectableDestroyed;
+
+    private List<ICollectable> _collectables = new();
 
     void Start()
     {
         MRUK.Instance.RegisterSceneLoadedCallback(SpawnCollectables);
+    }
+
+    public void OnCollect(ICollectable collectable)
+    {
+        if (_collectables.Contains(collectable))
+            _collectables.Remove(collectable);
+
+        OnCollectableDestroyed?.Invoke(collectable);
+        collectable.Destroy();
+        CheckCollectableCount();
     }
 
     private void SpawnCollectables()
@@ -43,8 +59,7 @@ public class CollectableManager : MonoBehaviour
     {
         MRUKRoom room = MRUK.Instance.GetCurrentRoom();
 
-        int attempts = 0;
-        while (attempts < spawnTryCount)
+        for (int attempts = 0; attempts < spawnTryCount; attempts++)
         {
             bool success = room.GenerateRandomPositionOnSurface(
                 MRUK.SurfaceType.FACING_UP,
@@ -58,17 +73,24 @@ public class CollectableManager : MonoBehaviour
             {
                 Vector3 randomPositionNormalOffset = pos + normal * normalOffset;
                 randomPositionNormalOffset.y = spawnHeight;
-                GameObject collectable = Instantiate(
+                GameObject go = Instantiate(
                     collectablePrefab,
                     randomPositionNormalOffset,
                     Quaternion.identity
                 );
-                _collectables.Add(collectable);
-            }
-            else
-            {
-                attempts++;
+
+                if (go.TryGetComponent(out ICollectable collectable))
+                {
+                    _collectables.Add(collectable);
+                    break;
+                }
             }
         }
+    }
+
+    private void CheckCollectableCount()
+    {
+        if (_collectables.Count == 0)
+            gameManager.RestartGame();
     }
 }

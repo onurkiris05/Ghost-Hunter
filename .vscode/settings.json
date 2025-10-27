@@ -51,6 +51,6 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Ghost Hunter.sln",
+    "dotnet.defaultSolution": "Ghost Hunter.slnx",
     "editor.formatOnSave": true
 }

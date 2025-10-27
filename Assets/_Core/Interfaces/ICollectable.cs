@@ -1,4 +1,7 @@
+using UnityEngine;
+
 public interface ICollectable
 {
-    void OnCollect();
+    Vector3 GetPosition();
+    void Destroy();
 }

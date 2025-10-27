@@ -49,5 +49,5 @@ MonoBehaviour:
   spawnInterval: 2
   spawnEdgeDistance: 1
   normalOffset: -1
-  spawnTryCount: 100
+  spawnTryCount: 5
   spawnLabels: 4
