@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4329455125745385405}
   - component: {fileID: 8599652874415610969}
   - component: {fileID: 7292942878852814372}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   - component: {fileID: 4437307875603271712}
   - component: {fileID: 6389767702080194330}
   - component: {fileID: 4731898502446890459}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ GameObject:
   - component: {fileID: 1397121938526651165}
   - component: {fileID: 1179052169769416543}
   - component: {fileID: 1852682677972923540}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -282,7 +282,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7980833679743038365}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319,7 +319,7 @@ GameObject:
   - component: {fileID: 133951386729788749}
   - component: {fileID: 8373350583799953204}
   - component: {fileID: 7986853829811849823}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ghost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -354,8 +354,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f25a7357e0befb4d900aa4d19243b77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 1
-  _collectDistance: 1
+  _speed: 0.5
+  _collectDistance: 0.75
 --- !u!195 &8373350583799953204
 NavMeshAgent:
   m_ObjectHideFlags: 0

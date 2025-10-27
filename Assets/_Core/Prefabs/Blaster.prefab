@@ -216,7 +216,7 @@ MonoBehaviour:
   blasterLineLength: 5
   layerMask:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 65
   shootClip: {fileID: 8300000, guid: cd195a9d0a5c7e049a6c26cc014a74b0, type: 3}
 --- !u!1001 &7699740122384650564
 PrefabInstance:

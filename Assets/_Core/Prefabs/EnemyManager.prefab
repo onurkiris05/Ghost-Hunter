@@ -44,9 +44,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72f207bf6b4c727468227a1eec473d21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  collectableManager: {fileID: 0}
   enemyPrefab: {fileID: 7863776810404030159, guid: 844b8e258a7c16c458a098cf4f7cc283,
     type: 3}
-  spawnInterval: 2
+  spawnInterval: 3
   spawnEdgeDistance: 1
   normalOffset: -1
   spawnTryCount: 5
