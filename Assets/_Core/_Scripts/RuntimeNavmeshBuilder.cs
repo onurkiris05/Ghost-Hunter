@@ -5,7 +5,7 @@ using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class RuntimeNavmeshBuilder : MonoBehaviour
+public class RuntimeNavMeshBuilder : MonoBehaviour
 {
     private NavMeshSurface _navMeshSurface;
 

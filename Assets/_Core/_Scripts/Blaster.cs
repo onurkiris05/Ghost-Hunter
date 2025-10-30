@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Utilities;
 using UnityEngine;
 
 public class Blaster : MonoBehaviour
@@ -8,12 +9,7 @@ public class Blaster : MonoBehaviour
     [SerializeField]
     private OVRInput.RawButton shootingButton;
 
-    [SerializeField]
-    private LineRenderer blasterLinePrefab;
-
-    [SerializeField]
-    private GameObject blasterImpactEffectPrefab;
-
+    [Header("Blaster Settings")]
     [SerializeField]
     private Transform blasterMuzzle;
 
@@ -46,11 +42,8 @@ public class Blaster : MonoBehaviour
 
     private void Shoot()
     {
-        _audioSource.PlayOneShot(shootClip);
-
         Ray ray = new Ray(blasterMuzzle.position, blasterMuzzle.forward);
         bool hasHit = Physics.Raycast(ray, out RaycastHit hit, blasterLineLength, layerMask);
-
         Vector3 endPoint = Vector3.zero;
 
         if (hasHit)
@@ -65,13 +58,7 @@ public class Blaster : MonoBehaviour
             }
             else
             {
-                Quaternion impactRotation = Quaternion.LookRotation(-hit.normal);
-                GameObject impact = Instantiate(
-                    blasterImpactEffectPrefab,
-                    hit.point,
-                    impactRotation
-                );
-                Destroy(impact, 1.5f);
+                RenderImpactEffect(hit);
             }
         }
         else
@@ -79,12 +66,26 @@ public class Blaster : MonoBehaviour
             endPoint = blasterMuzzle.position + blasterMuzzle.forward * blasterLineLength;
         }
 
-        LineRenderer line = Instantiate(blasterLinePrefab);
+        RenderTargetLine(endPoint);
+        _audioSource.PlayOneShot(shootClip);
+    }
 
-        line.positionCount = 2;
-        line.SetPosition(0, blasterMuzzle.position);
-        line.SetPosition(1, endPoint);
+    private void RenderImpactEffect(RaycastHit hit)
+    {
+        Quaternion impactRotation = Quaternion.LookRotation(-hit.normal);
+        var impactEffect = ObjectPooler.Instance.Spawn("impactEffect", hit.point, impactRotation);
+        ObjectPooler.Instance.ReleasePooledObject("impactEffect", impactEffect, 1.5f);
+    }
 
-        Destroy(line.gameObject, blasterLineLifetime);
+    private void RenderTargetLine(Vector3 endPoint)
+    {
+        var line = ObjectPooler.Instance.Spawn("targetLine", Vector3.zero);
+        if (line.TryGetComponent<LineRenderer>(out var lineRenderer))
+        {
+            lineRenderer.positionCount = 2;
+            lineRenderer.SetPosition(0, blasterMuzzle.position);
+            lineRenderer.SetPosition(1, endPoint);
+            ObjectPooler.Instance.ReleasePooledObject("targetLine", line, blasterLineLifetime);
+        }
     }
 }
